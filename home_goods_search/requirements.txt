@@ -1,0 +1,10 @@
+# core (needed for run_all.py)
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+pyarrow
+duckdb
+matplotlib
+joblib

@@ -1,0 +1,12 @@
+# install what you want; every item has a fallback if missing
+torch                  # two-tower recommender, DistilBERT
+transformers           # --bert, --t5
+sentence-transformers  # --embedder sbert
+datasets               # (optional) loading Amazon Reviews from Hugging Face
+mlflow                 # experiment tracking (auto-used if installed): mlflow ui
+streamlit              # app.py demo UI
+fastapi
+uvicorn                # api.py
+anthropic              # LLM personas + LLM query planning/summaries (set ANTHROPIC_API_KEY)
+langgraph              # agent as a LangGraph graph (src/agent.py: build_langgraph)
+prophet                # extra forecasting baseline (auto-used if installed)

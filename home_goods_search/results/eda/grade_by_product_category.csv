@@ -1,0 +1,16 @@
+category,n_labels,avg_grade,pct_relevant
+desk,2480,1.143,26.9
+mattress,2420,1.19,26.1
+coffee table,2088,1.162,23.9
+floor lamp,2056,1.113,23.2
+bar stool,1970,1.137,26.2
+wall mirror,1810,1.12,26.9
+sofa,1700,1.221,26.2
+tv stand,1676,1.251,28.3
+bookcase,1667,0.932,18.0
+dining table,1541,1.128,25.0
+nightstand,1454,1.049,21.3
+patio set,1332,1.156,25.6
+dresser,1309,1.122,23.8
+shower curtain,1299,1.141,27.3
+bed,1285,1.163,24.0

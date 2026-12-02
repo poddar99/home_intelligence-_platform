@@ -1,0 +1,179 @@
+{
+  "data": {
+    "source": "demo",
+    "products": 6000,
+    "queries": 800,
+    "judgments": 33226,
+    "interactions": 113888,
+    "users": 6000,
+    "synthetic_interactions": true
+  },
+  "eda": {
+    "avg_query_len_words": 2.8675,
+    "pct_queries_1_2_words": 33.5,
+    "median_judged_pool": 45.0,
+    "price_median": 202.82,
+    "interactions_per_user_median": 19.0,
+    "top10pct_items_share_of_interactions": 32.89547625737567
+  },
+  "index": {
+    "products_indexed": 6000,
+    "vocab": 99,
+    "embedder": "lsa",
+    "emb_dim": 128
+  },
+  "rewrite_bm25": {
+    "raw": {
+      "ndcg@10": 0.9293961571953308,
+      "mrr": 0.9705357142857143,
+      "map": 0.9423532120652324,
+      "recall@10": 0.8820965245072389,
+      "n_queries": 112
+    },
+    "spell_corrected": {
+      "ndcg@10": 0.9323577830960296,
+      "mrr": 0.9705357142857143,
+      "map": 0.9478098188524091,
+      "recall@10": 0.8873724985332128,
+      "n_queries": 112
+    },
+    "spell+synonyms": {
+      "ndcg@10": 0.951041387885194,
+      "mrr": 1.0,
+      "map": 0.9633256403743035,
+      "recall@10": 0.901808954933955,
+      "n_queries": 112
+    },
+    "queries_changed_pct": 24.625
+  },
+  "query_classification": {
+    "n_classes": 22,
+    "n_train": 688,
+    "n_test": 112,
+    "majority_baseline_acc": 0.08928571428571429,
+    "raw_query": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "top3_acc": 1.0
+    },
+    "rewritten_query": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "top3_acc": 1.0
+    }
+  },
+  "ranking": {
+    "model": "lightgbm_lambdarank",
+    "bm25_baseline": {
+      "ndcg@10": 0.9293961571953308,
+      "mrr": 0.9705357142857143,
+      "map": 0.9423532120652324,
+      "recall@10": 0.8820965245072389,
+      "n_queries": 112
+    },
+    "dense_baseline": {
+      "ndcg@10": 0.8197389207205045,
+      "mrr": 0.9523065476190476,
+      "map": 0.8344664685136297,
+      "recall@10": 0.7082457720850578,
+      "n_queries": 112
+    },
+    "bm25_rewritten": {
+      "ndcg@10": 0.951041387885194,
+      "mrr": 1.0,
+      "map": 0.9633256403743035,
+      "recall@10": 0.901808954933955,
+      "n_queries": 112
+    },
+    "ltr": {
+      "ndcg@10": 0.9812075085251196,
+      "mrr": 1.0,
+      "map": 0.9736965427457763,
+      "recall@10": 0.9201125263625263,
+      "n_queries": 112
+    },
+    "ndcg10_lift_vs_bm25_pct": {
+      "lift": 5.574732683008039,
+      "ci95": [
+        3.499733130235202,
+        8.013107376440324
+      ]
+    },
+    "pair_classifier": {
+      "accuracy": 0.8435344827586206,
+      "macro_f1": 0.8383586952722865,
+      "majority_baseline_accuracy": 0.4545258620689655
+    },
+    "top_features": [
+      "bm25_title_rw",
+      "bm25_text_rw_pct",
+      "bm25_text_rw_rel",
+      "q_len",
+      "emb_cos_rw"
+    ]
+  },
+  "recommendation": {
+    "popularity": {
+      "hit_rate@10": 0.0172,
+      "ndcg@10": 0.007801452278005715,
+      "mrr@10": 0.005020555555555556,
+      "n_users": 5000
+    },
+    "item_item_cf": {
+      "hit_rate@10": 0.0728,
+      "ndcg@10": 0.040059586107820094,
+      "mrr@10": 0.030038333333333334,
+      "n_users": 5000
+    }
+  },
+  "forecast": {
+    "LightGBM": {
+      "MAPE_pct": 24.344254011621373,
+      "RMSE": 20.357329975765367
+    },
+    "seasonal_naive": {
+      "MAPE_pct": 21.62041421471166,
+      "RMSE": 10.948363652467279
+    },
+    "moving_avg_4w": {
+      "MAPE_pct": 77.64037927073277,
+      "RMSE": 38.784124759150274
+    },
+    "horizon_weeks": 12,
+    "categories": [
+      "coffee table",
+      "desk",
+      "floor lamp",
+      "mattress",
+      "wall mirror"
+    ]
+  },
+  "personas": {
+    "k": 8,
+    "silhouette": 0.13084435266374436,
+    "labelled_by": "rules"
+  },
+  "ab_simulation": {
+    "assumption": "simulated position-based click model, NOT real traffic",
+    "ctr": {
+      "control": 0.9075595238095238,
+      "treatment": 0.9233333333333333,
+      "relative_lift_pct": 1.7380468288843705,
+      "ci95_pct": [
+        0.7812424251538672,
+        2.885420636659883
+      ],
+      "p_value": 2.0028423364237824e-13
+    },
+    "conversion": {
+      "control": 0.3342559523809524,
+      "treatment": 0.34776785714285713,
+      "relative_lift_pct": 4.042382690766628,
+      "ci95_pct": [
+        0.9040353242683504,
+        7.854945280749662
+      ],
+      "p_value": 0.00022037909404071243
+    }
+  }
+}
