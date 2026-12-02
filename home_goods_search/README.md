@@ -57,11 +57,3 @@ Useful flags: `--embedder sbert` (Sentence-BERT instead of LSA), `--bert` (Disti
 | `src/agent.py` | understand -> plan -> hybrid retrieve -> LTR rerank -> explain (LangGraph optional) | agentic workflows |
 | `src/evaluation.py` | NDCG/MRR/MAP/Recall, paired bootstrap, simulated A/B test | technical + business metrics |
 | `run_all.py`, `app.py`, `api.py` | orchestrator, Streamlit UI, FastAPI | deployment |
-
-## 5. Be honest in your resume / interview
-- Numbers from `--source demo` are on **synthetic data** (built to look like the real task). Never put them on a resume.
-  Run `--source wands` / `--source esci`, then quote the numbers from `results/report.md`.
-- The A/B section is a **simulation** (position-based click model with assumed click/purchase rates), not real traffic. Say "simulated offline A/B".
-- WANDS has no timestamps/interactions and ESCI has no categories, so recs/forecast need the Amazon Reviews files for real results.
-- Interview prep: be ready to explain BM25, LambdaRank/NDCG, why within-query normalised features help, leave-last-out evaluation, in-batch negatives, and the limits of offline evaluation.
-- LLM features use `ANTHROPIC_API_KEY` (model via env `LLM_MODEL`, default `claude-haiku-5-5`); everything works without a key.
