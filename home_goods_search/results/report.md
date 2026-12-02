@@ -1,44 +1,44 @@
 # Results report (auto-generated)
 
-**Data:** source=demo, products=6000, queries=800, judgments=33226, interactions=113888, users=6000, synthetic_interactions=True
+**Data:** source=wands, products=42994, queries=480, judgments=233448, interactions=57123, users=3000, synthetic_interactions=True
 
 ## Ranking (test queries)
 | Model | NDCG@10 | MRR | MAP | Recall@10 |
 |---|---|---|---|---|
-| bm25_baseline | 0.9294 | 0.9705 | 0.9424 | 0.8821 |
-| dense_baseline | 0.8197 | 0.9523 | 0.8345 | 0.7082 |
-| bm25_rewritten | 0.9510 | 1.0000 | 0.9633 | 0.9018 |
-| ltr | 0.9812 | 1.0000 | 0.9737 | 0.9201 |
+| bm25_baseline | 0.8226 | 0.9421 | 0.9001 | 0.0915 |
+| dense_baseline | 0.7814 | 0.9598 | 0.9182 | 0.0992 |
+| bm25_rewritten | 0.8315 | 0.9421 | 0.9037 | 0.0917 |
+| ltr | 0.8787 | 0.9598 | 0.9270 | 0.0991 |
 
-LTR NDCG@10 lift vs BM25: **5.6%** (95% CI 3.5 to 8.0). Ranker: lightgbm_lambdarank.
+LTR NDCG@10 lift vs BM25: **6.8%** (95% CI 3.3 to 10.9). Ranker: lightgbm_lambdarank.
 
-Relevance classifier: {'accuracy': 0.8435344827586206, 'macro_f1': 0.8383586952722865, 'majority_baseline_accuracy': 0.4545258620689655}
+Relevance classifier: {'accuracy': 0.6909857609103774, 'macro_f1': 0.6656588477540378, 'majority_baseline_accuracy': 0.6669554920139792}
 
 ## Query rewriting (BM25 NDCG@10)
 | Query variant | NDCG@10 |
 |---|---|
-| raw | 0.9294 |
-| spell_corrected | 0.9324 |
-| spell+synonyms | 0.9510 |
+| raw | 0.8226 |
+| spell_corrected | 0.8315 |
+| spell+synonyms | 0.8315 |
 
 ## Query classification
-raw: {'accuracy': 1.0, 'macro_f1': 1.0, 'top3_acc': 1.0}
-rewritten: {'accuracy': 1.0, 'macro_f1': 1.0, 'top3_acc': 1.0}
-majority baseline acc: 0.0893
+raw: {'accuracy': 0.36363636363636365, 'macro_f1': 0.19397285484242008, 'top3_acc': 0.48484848484848486}
+rewritten: {'accuracy': 0.3939393939393939, 'macro_f1': 0.2159473523109887, 'top3_acc': 0.5303030303030303}
+majority baseline acc: 0.0758
 
 ## Recommendations (leave-last-out)
 | Model | Hit@10 | NDCG@10 |
 |---|---|---|
-| popularity | 0.0172 | 0.0078 |
-| item_item_cf | 0.0728 | 0.0401 |
+| popularity | 0.0237 | 0.0120 |
+| item_item_cf | 0.1290 | 0.0703 |
 
 ## Forecasting (12-week horizon)
 | Model | MAPE % | RMSE |
 |---|---|---|
-| LightGBM | 24.3 | 20.4 |
-| seasonal_naive | 21.6 | 10.9 |
-| moving_avg_4w | 77.6 | 38.8 |
+| LightGBM | 19.1 | 10.4 |
+| seasonal_naive | 19.8 | 10.6 |
+| moving_avg_4w | 27.0 | 14.3 |
 
 ## Simulated offline A/B (BM25 vs LTR) - simulation, not real traffic
-- ctr: 0.9076 -> 0.9233, lift 1.7% (95% CI 0.8 to 2.9), p=2e-13
-- conversion: 0.3343 -> 0.3478, lift 4.0% (95% CI 0.9 to 7.9), p=0.00022
+- ctr: 0.8168 -> 0.8402, lift 2.9% (95% CI 0.9 to 5.5), p=6.2e-10
+- conversion: 0.2431 -> 0.2638, lift 8.5% (95% CI 3.3 to 14.2), p=2.1e-06

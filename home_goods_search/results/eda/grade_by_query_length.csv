@@ -1,5 +1,5 @@
 bucket,n_queries,avg_grade
-1 word,46,1.212
-2 words,222,1.189
-3 words,355,1.132
-4+ words,177,1.048
+1 word,23,2.398
+2 words,109,1.401
+3 words,168,1.929
+4+ words,180,1.615

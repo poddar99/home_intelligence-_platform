@@ -1,16 +1,16 @@
 category,n_labels,avg_grade,pct_relevant
-desk,2480,1.143,26.9
-mattress,2420,1.19,26.1
-coffee table,2088,1.162,23.9
-floor lamp,2056,1.113,23.2
-bar stool,1970,1.137,26.2
-wall mirror,1810,1.12,26.9
-sofa,1700,1.221,26.2
-tv stand,1676,1.251,28.3
-bookcase,1667,0.932,18.0
-dining table,1541,1.128,25.0
-nightstand,1454,1.049,21.3
-patio set,1332,1.156,25.6
-dresser,1309,1.122,23.8
-shower curtain,1299,1.141,27.3
-bed,1285,1.163,24.0
+unknown,17963,1.639,76.8
+Coffee & Cocktail Tables,16224,1.739,85.6
+Beds,12495,1.749,81.0
+Accent Chairs,9360,1.864,87.5
+Dining Chairs,8013,1.748,83.8
+Area Rugs,7242,1.826,88.2
+Vanities,5857,1.178,57.7
+Office Chairs,5202,1.809,85.5
+End Tables,5081,1.62,79.9
+Dining Tables,4912,1.568,72.3
+Bar Stools,4167,1.743,78.6
+Accent Pillows,3795,1.628,78.3
+Sofa & Console Tables,3299,1.857,90.2
+Outdoor Conversation Sets,3230,1.264,60.0
+Floor & Wall Tile,3063,1.847,76.6

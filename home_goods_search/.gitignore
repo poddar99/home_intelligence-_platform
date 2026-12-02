@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+models/
+data/processed/
+data/raw/WANDS/
+
+.env
+.streamlit/secrets.toml

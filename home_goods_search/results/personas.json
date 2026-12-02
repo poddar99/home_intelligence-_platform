@@ -1,222 +1,158 @@
 [
   {
     "cluster": 0,
-    "n_users": 455,
+    "n_users": 208,
     "top_categories": [
       [
-        "tv stand",
+        "curtain",
         0.41
       ],
       [
-        "wall mirror",
-        0.04
-      ],
-      [
-        "dresser",
-        0.04
-      ]
-    ],
-    "avg_rating": 3.997127844076942,
-    "avg_price": 303.0361728796408,
-    "avg_events": 19.531868131868134,
-    "span_days": 659.7912087912088,
-    "sample_titles": [
-      "Brightwood mid-century brown linen media console",
-      "Nordhaven small farmhouse navy wood media console",
-      "Brightwood large traditional oak rattan media console",
-      "Brightwood compact traditional beige metal tv stand"
-    ],
-    "persona_name": "Value-Conscious Tv Stand & Wall Mirror Shopper",
-    "intent": "Mostly browsing/buying tv stand and wall mirror; avg rating given 4.0.",
-    "marketing_idea": "Bundle tv stand with complementary items and highlight value-conscious picks.",
-    "labelled_by": "rules"
-  },
-  {
-    "cluster": 1,
-    "n_users": 423,
-    "top_categories": [
-      [
-        "rug",
-        0.41
+        "desk",
+        0.07
       ],
       [
         "floor lamp",
         0.05
-      ],
-      [
-        "desk",
-        0.05
       ]
     ],
-    "avg_rating": 4.016847730682808,
-    "avg_price": 260.40729368072886,
-    "avg_events": 19.04255319148936,
-    "span_days": 657.0827423167849,
+    "avg_rating": 3.9875109174684145,
+    "avg_price": 201.61709673165913,
+    "avg_events": 19.33173076923077,
+    "span_days": 665.9375,
     "sample_titles": [
-      "Hearthly compact modern beige leather area rug",
-      "Brightwood mid-century walnut metal runner rug",
-      "Hearthly minimalist oak linen area rug",
-      "Lumora traditional brown velvet area rug"
+      "Oakleaf modern navy rattan blackout curtain",
+      "Casaluna compact farmhouse beige wood curtain panel",
+      "Casaluna small modern grey velvet blackout curtain",
+      "Oakleaf small farmhouse brown glass blackout curtain"
     ],
-    "persona_name": "Value-Conscious Rug & Floor Lamp Shopper",
-    "intent": "Mostly browsing/buying rug and floor lamp; avg rating given 4.0.",
-    "marketing_idea": "Bundle rug with complementary items and highlight value-conscious picks.",
+    "persona_name": "Value-Conscious Curtain & Desk Shopper",
+    "intent": "Mostly browsing/buying curtain and desk; avg rating given 4.0.",
+    "marketing_idea": "Bundle curtain with complementary items and highlight value-conscious picks.",
+    "labelled_by": "rules"
+  },
+  {
+    "cluster": 1,
+    "n_users": 400,
+    "top_categories": [
+      [
+        "bookcase",
+        0.25
+      ],
+      [
+        "shower curtain",
+        0.19
+      ],
+      [
+        "floor lamp",
+        0.06
+      ]
+    ],
+    "avg_rating": 3.9884749676252707,
+    "avg_price": 232.93743753387636,
+    "avg_events": 18.8875,
+    "span_days": 649.5175,
+    "sample_titles": [
+      "Maplestone small farmhouse white leather shower curtain",
+      "Nordhaven large industrial blue fabric bookcase",
+      "Oakleaf rustic beige fabric bookcase",
+      "Lumora compact mid-century blue velvet shower curtain"
+    ],
+    "persona_name": "Value-Conscious Bookcase & Shower Curtain Shopper",
+    "intent": "Mostly browsing/buying bookcase and shower curtain; avg rating given 4.0.",
+    "marketing_idea": "Bundle bookcase with complementary items and highlight value-conscious picks.",
     "labelled_by": "rules"
   },
   {
     "cluster": 2,
-    "n_users": 466,
+    "n_users": 291,
+    "top_categories": [
+      [
+        "wall mirror",
+        0.43
+      ],
+      [
+        "desk",
+        0.06
+      ],
+      [
+        "floor lamp",
+        0.04
+      ]
+    ],
+    "avg_rating": 3.996631894382406,
+    "avg_price": 232.86568383337388,
+    "avg_events": 18.917525773195877,
+    "span_days": 668.7010309278351,
+    "sample_titles": [
+      "Maplestone minimalist oak wood floor mirror",
+      "Casaluna large farmhouse grey rattan floor mirror",
+      "Oakleaf industrial brown linen floor mirror",
+      "Nordhaven minimalist blue wood floor mirror"
+    ],
+    "persona_name": "Value-Conscious Wall Mirror & Desk Shopper",
+    "intent": "Mostly browsing/buying wall mirror and desk; avg rating given 4.0.",
+    "marketing_idea": "Bundle wall mirror with complementary items and highlight value-conscious picks.",
+    "labelled_by": "rules"
+  },
+  {
+    "cluster": 3,
+    "n_users": 247,
     "top_categories": [
       [
         "sofa",
         0.41
       ],
       [
-        "floor lamp",
-        0.04
+        "desk",
+        0.06
       ],
       [
-        "nightstand",
-        0.04
+        "floor lamp",
+        0.05
       ]
     ],
-    "avg_rating": 4.012013017373269,
-    "avg_price": 511.55206925804885,
-    "avg_events": 18.96137339055794,
-    "span_days": 636.6008583690987,
+    "avg_rating": 4.003124265201187,
+    "avg_price": 475.2854062136816,
+    "avg_events": 19.214574898785425,
+    "span_days": 664.9797570850202,
     "sample_titles": [
-      "Urbanique compact minimalist white rattan sectional sofa",
-      "Oakleaf mid-century black metal sofa",
-      "Maplestone minimalist walnut linen sofa",
-      "Hearthly industrial blue metal sofa"
+      "Hearthly traditional blue rattan loveseat",
+      "Brightwood small traditional walnut glass sectional sofa",
+      "Oakleaf small rustic navy wood sectional sofa",
+      "Brightwood compact mid-century oak wood sofa"
     ],
-    "persona_name": "Premium Sofa & Floor Lamp Shopper",
-    "intent": "Mostly browsing/buying sofa and floor lamp; avg rating given 4.0.",
+    "persona_name": "Premium Sofa & Desk Shopper",
+    "intent": "Mostly browsing/buying sofa and desk; avg rating given 4.0.",
     "marketing_idea": "Bundle sofa with complementary items and highlight premium picks.",
     "labelled_by": "rules"
   },
   {
-    "cluster": 3,
-    "n_users": 510,
-    "top_categories": [
-      [
-        "bar stool",
-        0.42
-      ],
-      [
-        "desk",
-        0.04
-      ],
-      [
-        "floor lamp",
-        0.04
-      ]
-    ],
-    "avg_rating": 4.005290365760488,
-    "avg_price": 236.917071918396,
-    "avg_events": 18.968627450980392,
-    "span_days": 661.7901960784313,
-    "sample_titles": [
-      "Lumora compact traditional grey velvet bar stool",
-      "Urbanique compact rustic brown velvet bar stool",
-      "Lumora minimalist grey metal counter stool",
-      "Brightwood minimalist oak fabric counter stool"
-    ],
-    "persona_name": "Value-Conscious Bar Stool & Desk Shopper",
-    "intent": "Mostly browsing/buying bar stool and desk; avg rating given 4.0.",
-    "marketing_idea": "Bundle bar stool with complementary items and highlight value-conscious picks.",
-    "labelled_by": "rules"
-  },
-  {
     "cluster": 4,
-    "n_users": 593,
-    "top_categories": [
-      [
-        "mattress",
-        0.42
-      ],
-      [
-        "floor lamp",
-        0.05
-      ],
-      [
-        "wall mirror",
-        0.04
-      ]
-    ],
-    "avg_rating": 4.007369543699494,
-    "avg_price": 446.2138166714838,
-    "avg_events": 19.035413153456997,
-    "span_days": 642.1315345699832,
-    "sample_titles": [
-      "Maplestone traditional white fabric memory foam mattress",
-      "Maplestone small traditional black fabric hybrid mattress",
-      "Nordhaven compact rustic walnut glass memory foam mattress",
-      "Nordhaven minimalist white velvet memory foam mattress"
-    ],
-    "persona_name": "Premium Mattress & Floor Lamp Shopper",
-    "intent": "Mostly browsing/buying mattress and floor lamp; avg rating given 4.0.",
-    "marketing_idea": "Bundle mattress with complementary items and highlight premium picks.",
-    "labelled_by": "rules"
-  },
-  {
-    "cluster": 5,
-    "n_users": 667,
-    "top_categories": [
-      [
-        "desk",
-        0.42
-      ],
-      [
-        "floor lamp",
-        0.06
-      ],
-      [
-        "bookcase",
-        0.05
-      ]
-    ],
-    "avg_rating": 4.006655368130438,
-    "avg_price": 313.3756542741839,
-    "avg_events": 19.124437781109446,
-    "span_days": 661.6221889055472,
-    "sample_titles": [
-      "Brightwood large modern grey linen writing desk",
-      "Maplestone large industrial brown wood computer desk",
-      "Nordhaven rustic brown rattan office desk",
-      "Brightwood industrial navy linen writing desk"
-    ],
-    "persona_name": "Value-Conscious Desk & Floor Lamp Shopper",
-    "intent": "Mostly browsing/buying desk and floor lamp; avg rating given 4.0.",
-    "marketing_idea": "Bundle desk with complementary items and highlight value-conscious picks.",
-    "labelled_by": "rules"
-  },
-  {
-    "cluster": 6,
-    "n_users": 573,
+    "n_users": 271,
     "top_categories": [
       [
         "coffee table",
-        0.41
+        0.42
       ],
       [
         "floor lamp",
-        0.05
+        0.07
       ],
       [
-        "wall mirror",
-        0.04
+        "desk",
+        0.06
       ]
     ],
-    "avg_rating": 3.997401077997711,
-    "avg_price": 273.8675244088893,
-    "avg_events": 18.923211169284468,
-    "span_days": 639.2460732984293,
+    "avg_rating": 3.988890438835502,
+    "avg_price": 267.80569219497954,
+    "avg_events": 19.14022140221402,
+    "span_days": 666.8487084870849,
     "sample_titles": [
-      "Brightwood industrial navy glass coffee table",
-      "Casaluna large traditional black fabric coffee table",
-      "Brightwood large rustic brown linen coffee table",
-      "Brightwood traditional grey linen coffee table"
+      "Casaluna minimalist green metal coffee table",
+      "Urbanique minimalist navy leather coffee table",
+      "Urbanique small modern white rattan coffee table",
+      "Maplestone modern grey wood cocktail table"
     ],
     "persona_name": "Value-Conscious Coffee Table & Floor Lamp Shopper",
     "intent": "Mostly browsing/buying coffee table and floor lamp; avg rating given 4.0.",
@@ -224,35 +160,99 @@
     "labelled_by": "rules"
   },
   {
-    "cluster": 7,
-    "n_users": 2313,
+    "cluster": 5,
+    "n_users": 302,
     "top_categories": [
+      [
+        "mattress",
+        0.41
+      ],
+      [
+        "floor lamp",
+        0.06
+      ],
+      [
+        "desk",
+        0.05
+      ]
+    ],
+    "avg_rating": 3.9970384827335863,
+    "avg_price": 393.5732908371832,
+    "avg_events": 19.47019867549669,
+    "span_days": 655.2483443708609,
+    "sample_titles": [
+      "Brightwood large mid-century brown fabric hybrid mattress",
+      "Hearthly compact minimalist blue glass memory foam mattress",
+      "Oakleaf farmhouse beige wood hybrid mattress",
+      "Oakleaf farmhouse walnut leather memory foam mattress"
+    ],
+    "persona_name": "Value-Conscious Mattress & Floor Lamp Shopper",
+    "intent": "Mostly browsing/buying mattress and floor lamp; avg rating given 4.0.",
+    "marketing_idea": "Bundle mattress with complementary items and highlight value-conscious picks.",
+    "labelled_by": "rules"
+  },
+  {
+    "cluster": 6,
+    "n_users": 1029,
+    "top_categories": [
+      [
+        "desk",
+        0.12
+      ],
       [
         "floor lamp",
         0.09
       ],
       [
-        "wall mirror",
+        "bar stool",
         0.09
-      ],
-      [
-        "nightstand",
-        0.08
       ]
     ],
-    "avg_rating": 3.9869490043731037,
-    "avg_price": 289.7565408795536,
-    "avg_events": 18.827929096411587,
-    "span_days": 652.0743623000433,
+    "avg_rating": 3.995856187250709,
+    "avg_price": 294.28636490117213,
+    "avg_events": 18.807580174927114,
+    "span_days": 650.5617103984451,
     "sample_titles": [
-      "Brightwood modern oak glass ergonomic chair",
-      "Lumora compact farmhouse green rattan shower curtain",
-      "Casaluna mid-century walnut wood floor lamp",
-      "Oakleaf compact modern green leather dresser"
+      "Maplestone large traditional walnut leather computer desk",
+      "Urbanique rustic green metal writing desk",
+      "Lumora traditional white leather chaise lounge",
+      "Nordhaven farmhouse black fabric patio set"
     ],
-    "persona_name": "Value-Conscious Floor Lamp & Wall Mirror Shopper",
-    "intent": "Mostly browsing/buying floor lamp and wall mirror; avg rating given 4.0.",
-    "marketing_idea": "Bundle floor lamp with complementary items and highlight value-conscious picks.",
+    "persona_name": "Value-Conscious Desk & Floor Lamp Shopper",
+    "intent": "Mostly browsing/buying desk and floor lamp; avg rating given 4.0.",
+    "marketing_idea": "Bundle desk with complementary items and highlight value-conscious picks.",
+    "labelled_by": "rules"
+  },
+  {
+    "cluster": 7,
+    "n_users": 252,
+    "top_categories": [
+      [
+        "dining table",
+        0.4
+      ],
+      [
+        "desk",
+        0.06
+      ],
+      [
+        "floor lamp",
+        0.04
+      ]
+    ],
+    "avg_rating": 3.9552331293052068,
+    "avg_price": 391.0543154561151,
+    "avg_events": 19.349206349206348,
+    "span_days": 666.2261904761905,
+    "sample_titles": [
+      "Nordhaven traditional beige rattan dining table",
+      "Urbanique large traditional green fabric kitchen table",
+      "Maplestone small mid-century green leather dining table",
+      "Maplestone mid-century walnut metal kitchen table"
+    ],
+    "persona_name": "Value-Conscious Dining Table & Desk Shopper",
+    "intent": "Mostly browsing/buying dining table and desk; avg rating given 4.0.",
+    "marketing_idea": "Bundle dining table with complementary items and highlight value-conscious picks.",
     "labelled_by": "rules"
   }
 ]
