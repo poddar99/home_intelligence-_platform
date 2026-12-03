@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from .features import build_pair_features
 from .llm import ask_llm, ask_llm_json
+from .rewrite import SYNONYM_GROUPS
 from .utils import MODELS, tokenize
 
 COLORS = ["black", "white", "grey", "gray", "beige", "navy", "green", "brown", "blue", "walnut", "oak", "red", "pink"]
@@ -21,11 +22,18 @@ ROOM_PRODUCTS = {"living room": ["sofa", "coffee table", "tv stand", "rug", "flo
                  "office": ["desk", "office chair", "bookcase"], "dining room": ["dining table", "dining chair", "bar stool"],
                  "patio": ["patio set", "lounge chair"], "bathroom": ["bathroom vanity", "shower curtain"], "hallway": ["wall mirror", "storage bench"]}
 PRODUCT_WORDS = {w for ps in ROOM_PRODUCTS.values() for p in ps for w in p.split()} | {"couch", "table", "chair", "lamp", "mattress", "stool"}
+STOP = {"under", "below", "over", "above", "less", "than", "within", "max", "maximum", "upto", "up", "to", "for", "with",
+        "and", "the", "a", "an", "of", "in", "on", "best", "cheap", "good", "buy", "rs", "inr", "usd", "idea", "ideas"}
+PRICE_RE = re.compile(r"(?:under|below|less than|within|max(?:imum)?|up ?to)\s*(?:rs\.?|inr|\$|₹)?\s*\d[\d,]*")
+
+
+def _stem(t: str) -> str:
+    return t[:-1] if len(t) > 3 and t.endswith("s") else t
 
 
 class AgentState(TypedDict, total=False):
     query: str; price_max: float; k: int; colors: list; styles: list; small_space: bool; rooms: list; vague: bool
-    pred_category: list; subqueries: list; results: object; summary: str; trace: list
+    pred_category: list; subqueries: list; results: object; summary: str; trace: list; no_match_msg: str
 
 
 class System:
@@ -76,28 +84,62 @@ class Agent:
     def retrieve_rerank(self, st: AgentState) -> AgentState:
         res, rw = self.s.res, self.s.rewriter
         per = max(3, st["k"] // len(st["subqueries"])) if st["vague"] else st["k"]
-        qrows, pairs = [], []
-        for i, sq in enumerate(st["subqueries"]):
-            r = rw.rewrite(sq); qrows.append(dict(query_id=i, query=sq, query_rw=r["expanded"]))
+        qrows, pairs, unknown = [], [], []
+        for sq in st["subqueries"]:
+            clean = PRICE_RE.sub(" ", sq.lower()).strip()            # drop "under 20000" from the search text
+            r = rw.rewrite(clean)
+            content = [t for t in tokenize(r["corrected"]) if t not in STOP and not t.isdigit()]
+            known = [t for t in content if res.vocab_counts.get(t, 0) > 0]
+            if not content or len(known) < max(1, int(np.ceil(0.5 * len(content)))):
+                unknown += [t for t in content if t not in known]    # catalog doesn't contain these words
+                continue
+            i = len(qrows)
+            qrows.append(dict(query_id=i, query=sq, query_sc=r["corrected"], query_rw=r["expanded"]))
             for row in res.retrieve(r["expanded"], 100):
                 pairs.append((i, res.products.product_id.iloc[row]))
+        if not pairs:
+            st["results"] = pd.DataFrame()
+            st["no_match_msg"] = "No matching products found. The catalog has nothing for: " + ", ".join(dict.fromkeys(unknown) or ["your query"]) + "."
+            st["trace"].append(f"retrieve+rerank: skipped, terms not in catalog: {unknown}")
+            return st
         queries, pairs = pd.DataFrame(qrows), pd.DataFrame(pairs, columns=["query_id", "product_id"])
-        if pairs.empty:
-            st["results"] = pd.DataFrame(); return st
         feats = build_pair_features(pairs, queries, res); pairs["score"] = self.s.ranker.predict(feats)
         pairs["subquery"] = pairs.query_id.map(queries.set_index("query_id")["query"]); pairs["q_rw"] = pairs.query_id.map(queries.set_index("query_id")["query_rw"])
+        pairs["q_sc"] = pairs.query_id.map(queries.set_index("query_id")["query_sc"]); pairs["q_sc"] = pairs.query_id.map(queries.set_index("query_id")["query_sc"])
         out = pairs.merge(res.products, on="product_id")
+
+        def covered(r):
+            """Strict check: the product must literally contain (nearly) all query words. Short queries need ALL of them."""
+            req = [_stem(t) for t in tokenize(r.q_sc) if t not in STOP and not t.isdigit()]
+            if not req:
+                return False
+            title = {_stem(t) for t in tokenize(f"{r.title} {r.category}")}
+            text = title | {_stem(t) for t in tokenize(str(r.description))}
+            extras = {_stem(t) for t in tokenize(r.q_rw)} - set(req)          # synonym words added by the rewriter
+            syn = {_stem(w) for g in SYNONYM_GROUPS for p in g if f" {p} " in f" {r.q_sc} " for w in p.split()}
+            ok = lambda t, pool: t in pool or (t in syn and bool(extras & pool))
+            n = len(req)
+            in_title = sum(ok(t, title) for t in req)
+            in_text = sum(ok(t, text) for t in req)
+            return in_title >= (n if n <= 2 else n - 1) and in_text >= (n if n <= 3 else n - 1)
+        n_before = len(out)
+        out = out[out.apply(covered, axis=1)] if len(out) else out
         if st.get("price_max"):
-            ok = out.price.isna() | (out.price <= st["price_max"]); out = out[ok]
+            out = out[out.price.isna() | (out.price <= st["price_max"])]
+        if out.empty:
+            st["results"] = pd.DataFrame()
+            st["no_match_msg"] = f"No matching products found for '{st['query']}'. The catalog has no products containing these words."
+            st["trace"].append(f"retrieve+rerank: {n_before} candidates retrieved, 0 contained the query words -> no results")
+            return st
         out = out.sort_values("score", ascending=False).groupby("subquery", sort=False).head(per)
         st["results"] = out.sort_values("score", ascending=False).head(st["k"]).reset_index(drop=True)
-        st["trace"].append(f"retrieve+rerank: hybrid BM25+dense (RRF) top-100 per sub-query, {self.s.ranker.kind} re-rank, kept {len(st['results'])}")
+        st["trace"].append(f"retrieve+rerank: hybrid BM25+dense (RRF), {self.s.ranker.kind} re-rank, kept {len(st['results'])}")
         return st
 
     def explain(self, st: AgentState) -> AgentState:
         df = st["results"]
         if df is None or len(df) == 0:
-            st["summary"] = "No matching products found."; return st
+            st["summary"] = st.get("no_match_msg", "No matching products found."); return st
         why = []
         for _, r in df.iterrows():
             hit = [t for t in dict.fromkeys(tokenize(r.q_rw)) if t in set(tokenize(r.title))]

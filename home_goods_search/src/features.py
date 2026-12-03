@@ -69,19 +69,24 @@ class SearchResources:
         self.rating = pd.to_numeric(p.rating, errors="coerce").to_numpy(np.float32)
         self.reviews = pd.to_numeric(p.review_count, errors="coerce").to_numpy(np.float32)
 
-    def retrieve(self, query: str, k: int = 100):
-        """Hybrid retrieval (BM25 + dense) fused with Reciprocal Rank Fusion. Returns product row indices."""
+    def retrieve(self, query: str, k: int = 100, min_dense_sim: float = 0.25):
+        """Hybrid retrieval (BM25 + dense) fused with RRF. Returns [] when nothing genuinely matches."""
         lists = []
         s_b = self.bm25_text.scores_all(query)
-        if s_b.max() > 0:
+        if s_b.max() > 0:                                   # at least one query word exists in the catalog
             lists.append(topk(s_b, k))
-        lists.append(topk(self.P @ self.embedder.encode([query])[0], k))
+        s_e = self.P @ self.embedder.encode([query])[0]
+        top_e = topk(s_e, k)
+        top_e = top_e[s_e[top_e] >= min_dense_sim]          # drop weak semantic matches
+        if len(top_e):
+            lists.append(top_e)
+        if not lists:
+            return np.array([], dtype=int)
         fused = {}
         for L in lists:
             for r, i in enumerate(L):
                 fused[int(i)] = fused.get(int(i), 0) + 1 / (60 + r)
-        order = sorted(fused, key=fused.get, reverse=True)[:k]
-        return np.array(order, dtype=int)
+        return np.array(sorted(fused, key=fused.get, reverse=True)[:k], dtype=int)
 
 
 def _pair_cos(E, P, qi, pi, chunk=300_000):
